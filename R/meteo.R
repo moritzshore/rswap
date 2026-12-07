@@ -35,8 +35,9 @@
 #' * `Rain`     -- precipitation, (mm) ie. "0.2"
 #' * `ETref`    -- (optional) Reference Evapotranspiration (mm) ie. "0.4"
 #' * `Wet`      -- (optional) Rain intensity, fraction of day between 0 and 1, ie. "0.029"
-#' @param project_path Path to project directory (string)
+#' @param project_path Path to project directory (string). Of left as NULL, `file` must be passed.
 #' @param verbose print status? (flag)
+#' @param file (string) If passed, this specific file will be loaded in, instead of the default "project_path/rswap_meteo_data.csv"
 #' @return A dataframe of the meteo data
 #' @export
 #' @importFrom readr read_csv
@@ -46,14 +47,20 @@
 #'
 #' @seealso [write_swap_meteo()] [est_avp()]
 #'
-load_swap_meteo <- function(project_path, verbose = FALSE){
+load_swap_meteo <- function(project_path = NULL , file = NULL, verbose = FALSE){
+
 
   ## TODO, add forcing
 
-  met_path <- paste0(project_path, "/rswap_meteo_data.csv")
+  if(!is.null(file)){
+    met_path = file
+  }else{
+    met_path <- paste0(project_path, "/rswap_meteo_data.csv")
+  }
+
 
   if(file.exists(met_path)){
-    if(verbose){cat("met file exists in project path, loading\n")}
+    if(verbose){cat("met file exists.. loading\n")}
   }
   else{
     if(verbose){cat("met file does not exist in project path, creating template\n")}
@@ -63,7 +70,9 @@ load_swap_meteo <- function(project_path, verbose = FALSE){
     status = file.copy(from = inst_path, to = met_path)
     if(status == FALSE){stop("error creating meteo template!")}
   }
-    met_df <- readr::read_csv(met_path, show_col_types = verbose)
+
+    met_df <- readr::read_delim(met_path, show_col_types = verbose, comment = "*")
+    met_df %>% mutate(Station = paste0("'", Station, "'")) -> met_df
     return(met_df)
 }
 
@@ -124,6 +133,7 @@ write_swap_meteo <- function(project_path,
   if(verbose){cat(blue("> writing SWAP met file to "), underline(write_path))}
   readr::write_csv(x = data, file = write_path)
 
+  # this is a stupid concept and i should get rid of it
   write_path2 <- paste0(project_path,"/", "rswap_meteo_data.csv")
   readr::write_csv(x = data, file = write_path2)
   if(verbose){cat("meteo data saved in: \n",
@@ -150,9 +160,14 @@ write_swap_meteo <- function(project_path,
           blue(underline(old_statname)), " to ", cyan(underline(bold(new_statname))), "\n", sep = "")
     }
 
-    write_swap_parameters(project_path = project_path, parameters = swap_pars, type = "main", verbose = verbose)
+    write_swap_parameters(
+      project_path = project_path,
+      parameters = swap_pars,
+      type = "main",
+      verbose = verbose
+    )
 
-  }
+    }
 
   return(write_path)
 }
