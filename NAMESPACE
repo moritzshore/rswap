@@ -42,104 +42,130 @@ export(write_swap_parameters)
 export(write_swap_tables)
 export(write_swap_vectors)
 importFrom(RColorBrewer,brewer.pal)
-importFrom(crayon,bgBlue)
-importFrom(crayon,bgYellow)
-importFrom(crayon,blue)
-importFrom(crayon,bold)
-importFrom(crayon,cyan)
-importFrom(crayon,green)
-importFrom(crayon,italic)
-importFrom(crayon,magenta)
-importFrom(crayon,red)
-importFrom(crayon,underline)
-importFrom(crayon,white)
-importFrom(crayon,yellow)
+importFrom(crayon,
+  bgBlue,
+  bgYellow,
+  blue,
+  bold,
+  cyan,
+  green,
+  italic,
+  magenta,
+  red,
+  underline,
+  white,
+  yellow
+)
 importFrom(doParallel,registerDoParallel)
-importFrom(dplyr,"%>%")
-importFrom(dplyr,.data)
-importFrom(dplyr,all_of)
-importFrom(dplyr,as_tibble)
-importFrom(dplyr,bind_rows)
-importFrom(dplyr,filter)
-importFrom(dplyr,first)
-importFrom(dplyr,last)
-importFrom(dplyr,left_join)
-importFrom(dplyr,nth)
-importFrom(dplyr,pull)
-importFrom(dplyr,rename)
-importFrom(dplyr,select)
-importFrom(foreach,"%dopar%")
-importFrom(foreach,foreach)
-importFrom(ggplot2,aes)
-importFrom(ggplot2,element_text)
-importFrom(ggplot2,facet_wrap)
-importFrom(ggplot2,geom_line)
-importFrom(ggplot2,ggplot)
-importFrom(ggplot2,ggtitle)
-importFrom(ggplot2,labs)
-importFrom(ggplot2,scale_x_date)
-importFrom(ggplot2,theme)
-importFrom(ggplot2,theme_bw)
-importFrom(ggplot2,ylab)
+importFrom(dplyr,
+  "%>%",
+  .data,
+  all_of,
+  as_tibble,
+  bind_rows,
+  filter,
+  first,
+  last,
+  left_join,
+  nth,
+  pull,
+  rename,
+  select
+)
+importFrom(foreach,
+  "%dopar%",
+  foreach
+)
+importFrom(ggplot2,
+  aes,
+  element_text,
+  facet_wrap,
+  geom_line,
+  ggplot,
+  ggtitle,
+  labs,
+  scale_x_date,
+  theme,
+  theme_bw,
+  ylab
+)
 importFrom(ggpubr,color_palette)
 importFrom(glue,glue)
 importFrom(grDevices,colorRampPalette)
 importFrom(graphics,plot)
-importFrom(hydroGOF,KGE)
-importFrom(hydroGOF,NSE)
-importFrom(hydroGOF,VE)
-importFrom(hydroGOF,br2)
-importFrom(hydroGOF,cp)
-importFrom(hydroGOF,d)
-importFrom(hydroGOF,mNSE)
-importFrom(hydroGOF,mae)
-importFrom(hydroGOF,md)
-importFrom(hydroGOF,me)
-importFrom(hydroGOF,mse)
-importFrom(hydroGOF,nrmse)
-importFrom(hydroGOF,pbias)
-importFrom(hydroGOF,rNSE)
-importFrom(hydroGOF,rPearson)
-importFrom(hydroGOF,rSD)
-importFrom(hydroGOF,rd)
-importFrom(hydroGOF,rmse)
-importFrom(hydroGOF,rsr)
-importFrom(hydroGOF,ssq)
+importFrom(hydroGOF,
+  KGE,
+  NSE,
+  VE,
+  br2,
+  cp,
+  d,
+  mNSE,
+  mae,
+  md,
+  me,
+  mse,
+  nrmse,
+  pbias,
+  rNSE,
+  rPearson,
+  rSD,
+  rd,
+  rmse,
+  rsr,
+  ssq
+)
 importFrom(magrittr,"%>%")
-importFrom(parallel,detectCores)
-importFrom(parallel,makeCluster)
-importFrom(parallel,stopCluster)
-importFrom(plotly,add_trace)
-importFrom(plotly,ggplotly)
-importFrom(plotly,hide_colorbar)
-importFrom(plotly,layout)
-importFrom(plotly,plot_ly)
+importFrom(parallel,
+  detectCores,
+  makeCluster,
+  stopCluster
+)
+importFrom(plotly,
+  add_trace,
+  ggplotly,
+  hide_colorbar,
+  layout,
+  plot_ly
+)
 importFrom(plyr,colwise)
 importFrom(processx,run)
-importFrom(purrr,is_empty)
-importFrom(purrr,map)
-importFrom(purrr,map2)
-importFrom(purrr,map_df)
-importFrom(readr,cols)
-importFrom(readr,read_csv)
-importFrom(readr,write_csv)
-importFrom(readr,write_lines)
+importFrom(purrr,
+  is_empty,
+  map,
+  map2,
+  map_df
+)
+importFrom(readr,
+  cols,
+  read_csv,
+  write_csv,
+  write_lines
+)
 importFrom(stringi,stri_extract_all_regex)
-importFrom(stringr,str_detect)
-importFrom(stringr,str_remove)
-importFrom(stringr,str_remove_all)
-importFrom(stringr,str_replace)
-importFrom(stringr,str_replace_all)
-importFrom(stringr,str_split)
-importFrom(stringr,str_trim)
-importFrom(tibble,"%>%")
-importFrom(tibble,as_tibble)
-importFrom(tibble,tibble)
-importFrom(tidyr,pivot_longer)
-importFrom(tidyr,pivot_wider)
-importFrom(utils,installed.packages)
-importFrom(utils,packageVersion)
-importFrom(utils,read.table)
-importFrom(utils,tail)
-importFrom(utils,write.table)
+importFrom(stringr,
+  str_detect,
+  str_remove,
+  str_remove_all,
+  str_replace,
+  str_replace_all,
+  str_split,
+  str_trim
+)
+importFrom(tibble,
+  "%>%",
+  as_tibble,
+  tibble
+)
+importFrom(tidyr,
+  pivot_longer,
+  pivot_wider
+)
+importFrom(utils,
+  installed.packages,
+  packageVersion,
+  read.table,
+  tail,
+  write.table
+)
 importFrom(vroom,vroom)

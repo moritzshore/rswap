@@ -4,10 +4,12 @@
 \alias{load_swap_meteo}
 \title{Load SWAP meteo data}
 \usage{
-load_swap_meteo(project_path, verbose = FALSE)
+load_swap_meteo(project_path = NULL, file = NULL, verbose = FALSE)
 }
 \arguments{
-\item{project_path}{Path to project directory (string)}
+\item{project_path}{Path to project directory (string). Of left as NULL, \code{file} must be passed.}
+
+\item{file}{(string) If passed, this specific file will be loaded in, instead of the default "project_path/rswap_meteo_data.csv"}
 
 \item{verbose}{print status? (flag)}
 }
