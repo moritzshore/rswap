@@ -105,7 +105,7 @@ check_swap_sensitivity <- function(project_path,
   # modify the SWAP files with rswap function
   res <- modify_swap_file(project_path = sensnames,
                    input_file = swap_file, output_file = "rswap/swap_sens.swp",
-                   variable = variable, value = values, row = row, fast = T, verbose = verbose)
+                   variable = variable, value = values, row = row, fast = F, verbose = verbose)
 
   # this should eventually be replaced by storing the ".exe" location in the
   # package environment.
