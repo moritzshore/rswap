@@ -226,6 +226,20 @@ check_exe_location <- function(swap_exe, verbose) {
   else{stop(paste("operating system not recognized:",.Platform$OS.type,"please open an issue on github."))}
 }
 
+# SWAP 4.2 reads its argument into CHARACTER(32) and appends .swp if
+# omitted. Keep the full name on disk, shortening only the argument (#44).
+swap_file_argument <- function(path) {
+  if (nchar(path, type = "bytes") <= 32L) return(path)
+
+  stem <- sub("[.]swp$", "", path)
+  if (nchar(stem, type = "bytes") > 32L ||
+      endsWith(stem, ".swp") || endsWith(stem, ".SWP")) {
+    stop("SWAP 4.2 accepts at most 32 bytes for the input path. ",
+         "Shorten the project directory or main filename: ", path)
+  }
+  stem
+}
+
 parse_run_paths <- function(project_path, verbose, swap_file) {
   # Parse paths
   seperated <- project_path %>% str_split("/") %>% unlist()
@@ -243,7 +257,7 @@ parse_run_paths <- function(project_path, verbose, swap_file) {
     stop(paste("Operating system not recognized:", .Platform$OS.type,
         "please open a new issue on github!"))
     }
-  swap_file_path <- glue("{project}/rswap/{swap_file}")
+  swap_file_path <- swap_file_argument(glue("{project}/rswap/{swap_file}"))
 
   outpath <- paste0("rswap/", swap_file)
 
